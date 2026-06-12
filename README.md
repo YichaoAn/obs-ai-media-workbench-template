@@ -67,6 +67,12 @@ node install.mjs
 ./publish.sh https://github.com/your-name/obs-ai-media-workbench-template.git
 ```
 
+如果你本机 Git 配了代理，但代理当前不可用，可以临时绕开代理：
+
+```bash
+NO_GIT_PROXY=1 ./publish.sh https://github.com/your-name/obs-ai-media-workbench-template.git
+```
+
 ## 编辑侧边贴纸文字
 
 安装后，侧边贴纸配置文件在：

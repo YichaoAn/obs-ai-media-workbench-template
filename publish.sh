@@ -21,4 +21,9 @@ else
 fi
 
 git branch -M main
-git push -u origin main
+
+if [[ "${NO_GIT_PROXY:-}" == "1" ]]; then
+  git -c http.proxy= -c https.proxy= push -u origin main
+else
+  git push -u origin main
+fi
