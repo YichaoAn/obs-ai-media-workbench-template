@@ -53,6 +53,20 @@ node install.mjs
 - `摄像头小窗` 是否选中了你的摄像头
 - `麦克风/Aux` 是否选中了你的麦克风
 
+## 发布到 GitHub
+
+如果你 fork 或复制了这个项目，可以先在 GitHub 创建一个空仓库，然后运行：
+
+```bash
+./publish.sh git@github.com:your-name/obs-ai-media-workbench-template.git
+```
+
+也可以使用 HTTPS 地址：
+
+```bash
+./publish.sh https://github.com/your-name/obs-ai-media-workbench-template.git
+```
+
 ## 编辑侧边贴纸文字
 
 安装后，侧边贴纸配置文件在：
