@@ -1,0 +1,19 @@
+{
+  "name": "obs-ai-media-workbench-template",
+  "version": "1.0.0",
+  "description": "OBS template for AI creator screen recording with face camera, side stickers, and 1080p horizontal output.",
+  "type": "module",
+  "scripts": {
+    "install-template": "node install.mjs"
+  },
+  "keywords": [
+    "obs",
+    "ai",
+    "creator",
+    "screen-recording",
+    "bilibili",
+    "douyin",
+    "workflow"
+  ],
+  "license": "MIT"
+}

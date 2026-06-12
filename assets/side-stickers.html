@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1">
+  <style>
+    :root {
+      --panel: 96px;
+      --ink: rgba(235, 253, 250, 0.92);
+      --muted: rgba(203, 241, 237, 0.58);
+      --line: rgba(94, 234, 212, 0.32);
+      --deep: #071116;
+      --teal: #14b8a6;
+      --cyan: #38bdf8;
+      --violet: #8b5cf6;
+    }
+
+    html,
+    body {
+      width: 1920px;
+      height: 1080px;
+      margin: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    }
+
+    .rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: var(--panel);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(56, 189, 248, 0.28), transparent 34%),
+        radial-gradient(circle at 50% 84%, rgba(139, 92, 246, 0.22), transparent 35%),
+        linear-gradient(180deg, rgba(20, 184, 166, 0.16), rgba(7, 17, 22, 0.96) 46%, rgba(12, 20, 32, 0.96)),
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 13px),
+        var(--deep);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+        inset 0 0 42px rgba(20, 184, 166, 0.12);
+    }
+
+    .rail.left {
+      left: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .rail.right {
+      right: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    .frame {
+      position: absolute;
+      inset: 30px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 34px;
+      height: 1px;
+      transform: translateX(-50%);
+      background: rgba(226, 252, 250, 0.32);
+    }
+
+    .frame::before {
+      top: 58px;
+    }
+
+    .frame::after {
+      bottom: 58px;
+    }
+
+    .halo {
+      position: absolute;
+      left: 50%;
+      top: 210px;
+      width: 74px;
+      height: 74px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(125, 249, 235, 0.32);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(235, 253, 250, 0.22), transparent 34%),
+        conic-gradient(from 24deg, rgba(56, 189, 248, 0.0), rgba(56, 189, 248, 0.72), rgba(139, 92, 246, 0.0), rgba(20, 184, 166, 0.68), rgba(56, 189, 248, 0.0));
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+    }
+
+    .halo::after {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: rgba(7, 17, 22, 0.82);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .nodes {
+      position: absolute;
+      left: 50%;
+      top: 338px;
+      width: 50px;
+      height: 186px;
+      transform: translateX(-50%);
+    }
+
+    .nodes i {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(213, 250, 247, 0.58);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.42);
+    }
+
+    .nodes i:nth-child(1) { left: 2px; top: 18px; }
+    .nodes i:nth-child(2) { right: 6px; top: 44px; }
+    .nodes i:nth-child(3) { left: 21px; top: 86px; }
+    .nodes i:nth-child(4) { left: 8px; bottom: 34px; }
+    .nodes i:nth-child(5) { right: 3px; bottom: 10px; }
+
+    .nodes svg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.42;
+    }
+
+    .scan {
+      position: absolute;
+      left: 50%;
+      bottom: 270px;
+      width: 3px;
+      height: 158px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .scan b {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 3px;
+      height: 64%;
+      border-radius: inherit;
+      background: linear-gradient(0deg, var(--teal), var(--cyan), var(--violet));
+    }
+
+    .label,
+    .sub {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .label {
+      top: 70px;
+      max-height: 250px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 17px;
+      font-weight: 760;
+      letter-spacing: 0.12em;
+      overflow: hidden;
+    }
+
+    .sub {
+      bottom: 76px;
+      max-height: 190px;
+      writing-mode: vertical-rl;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 680;
+      letter-spacing: 0.2em;
+      overflow: hidden;
+    }
+
+    .is-empty {
+      display: none;
+    }
+
+    body.no-text .label,
+    body.no-text .sub {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <section class="rail left">
+    <div class="frame"></div>
+    <div class="label" data-key="leftLabel">AI CREATOR</div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="nodes" aria-hidden="true">
+      <svg viewBox="0 0 50 186" fill="none">
+        <path d="M5.5 21.5 L41.5 47.5 L25 89.5 L11.5 154 L46.5 176" stroke="rgba(203, 241, 237, 0.62)" stroke-width="1"/>
+      </svg>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="scan" aria-hidden="true"><b></b></div>
+    <div class="sub" data-key="leftSub">IDEAS TO SYSTEMS</div>
+  </section>
+
+  <section class="rail right">
+    <div class="frame"></div>
+    <div class="label" data-key="rightLabel">HUMAN + AI</div>
+    <div class="halo" aria-hidden="true"></div>
+    <div class="nodes" aria-hidden="true">
+      <svg viewBox="0 0 50 186" fill="none">
+        <path d="M5.5 21.5 L41.5 47.5 L25 89.5 L11.5 154 L46.5 176" stroke="rgba(203, 241, 237, 0.62)" stroke-width="1"/>
+      </svg>
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="scan" aria-hidden="true"><b></b></div>
+    <div class="sub" data-key="rightSub">WORKFLOW NOTES</div>
+  </section>
+
+  <script>
+    const defaults = {
+      showText: true,
+      leftLabel: "AI CREATOR",
+      rightLabel: "HUMAN + AI",
+      leftSub: "IDEAS TO SYSTEMS",
+      rightSub: "WORKFLOW NOTES"
+    };
+
+    function applyConfig(config) {
+      const next = { ...defaults, ...config };
+      document.body.classList.toggle("no-text", next.showText === false);
+      for (const element of document.querySelectorAll("[data-key]")) {
+        const value = String(next[element.dataset.key] ?? "");
+        element.textContent = value;
+        element.classList.toggle("is-empty", value.trim() === "");
+      }
+    }
+
+    fetch(`side-sticker-config.json?t=${Date.now()}`)
+      .then((response) => (response.ok ? response.json() : defaults))
+      .then(applyConfig)
+      .catch(() => applyConfig(defaults));
+  </script>
+</body>
+</html>
