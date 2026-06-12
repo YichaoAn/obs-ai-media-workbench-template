@@ -36,8 +36,21 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+function timestamp() {
+  return new Date().toISOString().replace(/[:.]/g, "-");
+}
+
+function backupIfExists(filePath) {
+  if (!fs.existsSync(filePath)) return;
+  const backupPath = `${filePath}.bak-${timestamp()}`;
+  fs.copyFileSync(filePath, backupPath);
+  console.log(`Backup created: ${backupPath}`);
+}
+
 function copyFile(name, targetDir) {
-  fs.copyFileSync(path.join(assetsDir, name), path.join(targetDir, name));
+  const target = path.join(targetDir, name);
+  backupIfExists(target);
+  fs.copyFileSync(path.join(assetsDir, name), target);
 }
 
 function hotkey(key) {
@@ -366,13 +379,19 @@ copyFile("side-stickers.html", assetTargetDir);
 copyFile("side-sticker-config.json", assetTargetDir);
 copyFile("circle-mask.png", assetTargetDir);
 
+const scenePath = path.join(sceneDir, `${TEMPLATE_NAME}.json`);
+const profilePath = path.join(profileDir, "basic.ini");
+backupIfExists(scenePath);
+backupIfExists(profilePath);
+
 fs.writeFileSync(
-  path.join(sceneDir, `${TEMPLATE_NAME}.json`),
+  scenePath,
   `${JSON.stringify(buildSceneCollection(assetTargetDir), null, 2)}\n`
 );
-fs.writeFileSync(path.join(profileDir, "basic.ini"), buildProfile(recordingPath));
+fs.writeFileSync(profilePath, buildProfile(recordingPath));
 
 const globalIniPath = path.join(targetObsDir, "global.ini");
+backupIfExists(globalIniPath);
 let globalIni = fs.existsSync(globalIniPath) ? fs.readFileSync(globalIniPath, "utf8") : "";
 globalIni = updateIniValue(globalIni, "Basic", "Profile", TEMPLATE_NAME);
 globalIni = updateIniValue(globalIni, "Basic", "ProfileDir", TEMPLATE_NAME);
@@ -383,6 +402,7 @@ globalIni = updateIniValue(globalIni, "Hotkeys", "OBSBasic.StopRecording", JSON.
 fs.writeFileSync(globalIniPath, globalIni);
 
 const userIniPath = path.join(targetObsDir, "user.ini");
+backupIfExists(userIniPath);
 let userIni = fs.existsSync(userIniPath) ? fs.readFileSync(userIniPath, "utf8") : "";
 userIni = updateIniValue(userIni, "General", "HotkeyFocusType", "NeverDisableHotkeys");
 fs.writeFileSync(userIniPath, userIni);
